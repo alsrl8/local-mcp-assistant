@@ -48,4 +48,6 @@ func main() {
 	if err := server.Run(context.Background(), &mcp.StdioTransport{}); err != nil {
 		log.Fatal(err)
 	}
+
+	slog.Info("mcp-assistant stopped")
 }
