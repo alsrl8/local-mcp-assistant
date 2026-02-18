@@ -14,6 +14,7 @@ Go로 작성된 경량 MCP(Model Context Protocol) 서버입니다. WSL 환경�
 |------|------|
 | `list_dir` | 디렉토리 내 파일/폴더 목록 조회 (이름, 크기, 타입) |
 | `read_file` | 파일 내용 읽기 (512KB 초과 시 자동 truncate) |
+| `write_file` | 파일 작성 (없으면 생성, 있으면 덮어쓰기) |
 | `grep` | 정규식 기반 파일/디렉토리 내 텍스트 검색 (context line 지원) |
 
 모든 파일시스템 도구는 Windows 경로(`C:\Users\...`)를 입력받아 WSL 경로(`/mnt/c/Users/...`)로 자동 변환합니다.

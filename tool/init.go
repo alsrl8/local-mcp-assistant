@@ -20,6 +20,13 @@ func AddTools(server *mcp.Server) {
 	}, ReadFile)
 
 	mcp.AddTool(server, &mcp.Tool{
+		Name: "write_file",
+		Description: "Write content to a file. Creates the file if it does not exist, overwrites if it does. " +
+			"Parent directories are created automatically. " +
+			"Accepts Windows paths (C:\\...) and Unix paths.",
+	}, WriteFile)
+
+	mcp.AddTool(server, &mcp.Tool{
 		Name: "grep",
 		Description: "Search for a pattern in a file or directory using regex. " +
 			"Returns matching lines with line numbers and surrounding context. " +
