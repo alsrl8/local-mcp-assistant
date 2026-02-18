@@ -29,14 +29,6 @@ Go로 작성된 경량 MCP(Model Context Protocol) 서버입니다. WSL 환경�
 
 `config.yaml`에 데이터베이스 연결 정보를 등록하면 사용할 수 있습니다. 자세한 설정은 [설정 가이드](docs/configure.md)를 참고하세요.
 
-### YAML 파일 수정
-
-| 도구 | 설명 |
-|------|------|
-| `edit_yaml` | config.yaml의 `editable_yaml`에 등록된 YAML 파일만 수정 가능 |
-
-`config.yaml`에 허용할 파일 경로를 미리 등록해두면, 해당 파일에 한해 dot notation으로 값을 변경할 수 있습니다. 등록되지 않은 파일은 수정할 수 없습니다.
-
 ## 기술 스택
 
 - **Go 1.25** — [modelcontextprotocol/go-sdk](https://github.com/modelcontextprotocol/go-sdk)

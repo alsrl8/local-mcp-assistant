@@ -34,10 +34,6 @@ databases:
     user: "myuser"
     password: "mypassword"
     dbname: "mydb"
-
-editable_yaml:
-  - /home/user/project/settings.yaml
-  - /home/user/project/deploy.yaml
 ```
 
 ---
@@ -70,18 +66,6 @@ databases:
 | `user` | string | 접속 사용자 |
 | `password` | string | 접속 비밀번호 |
 | `dbname` | string | 데이터베이스 이름 |
-
-### 수정 가능한 YAML 파일 설정
-
-`edit_yaml` 도구로 수정을 허용할 YAML 파일 경로를 등록합니다. 여기에 등록되지 않은 파일은 수정할 수 없습니다.
-
-```yaml
-editable_yaml:
-  - /home/user/project/settings.yaml
-  - /home/user/project/deploy.yaml
-```
-
-> **주의**: 절대 경로로 지정해야 합니다.
 
 ---
 
@@ -190,60 +174,3 @@ editable_yaml:
 ```
 
 > **주의**: `execute_db`는 INSERT, UPDATE, DELETE만 허용됩니다. DROP, TRUNCATE, ALTER 등 DDL은 실행할 수 없습니다.
-
-### YAML 파일 수정 (edit_yaml)
-
-`edit_yaml` 도구는 config.yaml의 `editable_yaml`에 등록된 파일만 수정할 수 있습니다.
-
-#### 설정 예시
-
-config.yaml:
-```yaml
-editable_yaml:
-  - /home/user/project/settings.yaml
-```
-
-대상 파일 (`/home/user/project/settings.yaml`):
-```yaml
-server:
-  host: "0.0.0.0"
-  port: 8080
-logging:
-  level: "info"
-  output: "stdout"
-```
-
-#### 값 변경
-
-```
-사용자: settings.yaml의 서버 포트를 9090으로 변경해줘
-```
-
-`edit_yaml` 도구가 호출됩니다:
-- `path`: `"/home/user/project/settings.yaml"`
-- `key`: `"server.port"`
-- `value`: `"9090"`
-
-결과:
-```json
-{ "message": "updated server.port in /home/user/project/settings.yaml" }
-```
-
-#### 등록되지 않은 파일 수정 시도
-
-```
-사용자: /etc/nginx/nginx.yaml 수정해줘
-```
-
-```
-error: path not allowed: /etc/nginx/nginx.yaml (must be registered in editable_yaml)
-```
-
-#### dot notation 규칙
-
-| 키 예시 | 대상 |
-|---------|------|
-| `server.port` | server 하위의 port |
-| `server.host` | server 하위의 host |
-| `logging.level` | logging 하위의 level |
-| `items.0.name` | items 배열의 첫 번째 요소의 name |

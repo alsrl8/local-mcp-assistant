@@ -7,8 +7,7 @@ import (
 )
 
 type Config struct {
-	Databases    []DatabaseConfig `mapstructure:"databases"`
-	EditableYaml []string         `mapstructure:"editable_yaml"`
+	Databases []DatabaseConfig `mapstructure:"databases"`
 }
 
 type DatabaseConfig struct {
