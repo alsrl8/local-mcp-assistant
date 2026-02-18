@@ -139,3 +139,42 @@ func DescribeSchema(ctx context.Context, req *mcp.CallToolRequest, input schema.
 	}
 	return nil, schema.DBSchemaOutput{Tables: tables}, nil
 }
+
+var allowedExecutePrefixes = []string{"INSERT", "UPDATE", "DELETE"}
+
+func ExecuteDB(ctx context.Context, req *mcp.CallToolRequest, input schema.ExecuteDBInput) (
+	*mcp.CallToolResult, schema.ExecuteDBOutput, error,
+) {
+	q := strings.TrimSpace(strings.ToUpper(input.Query))
+	allowed := false
+	for _, prefix := range allowedExecutePrefixes {
+		if strings.HasPrefix(q, prefix) {
+			allowed = true
+			break
+		}
+	}
+	if !allowed {
+		return nil, schema.ExecuteDBOutput{}, fmt.Errorf("only INSERT, UPDATE, DELETE statements are allowed")
+	}
+
+	db, err := connectDB(input.Database)
+	if err != nil {
+		return nil, schema.ExecuteDBOutput{}, err
+	}
+	defer func(db *sql.DB) {
+		_ = db.Close()
+	}(db)
+
+	result, err := db.ExecContext(ctx, input.Query)
+	if err != nil {
+		return nil, schema.ExecuteDBOutput{}, err
+	}
+
+	affected, _ := result.RowsAffected()
+	slog.Info("query executed", "database", input.Database, "rows_affected", affected)
+
+	return nil, schema.ExecuteDBOutput{
+		RowsAffected: affected,
+		Message:      fmt.Sprintf("%d row(s) affected", affected),
+	}, nil
+}

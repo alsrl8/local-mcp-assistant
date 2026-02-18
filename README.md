@@ -8,13 +8,34 @@ Go로 작성된 경량 MCP(Model Context Protocol) 서버입니다. WSL 환경�
 
 ## 제공 도구
 
+### 파일시스템
+
 | 도구 | 설명 |
 |------|------|
 | `list_dir` | 디렉토리 내 파일/폴더 목록 조회 (이름, 크기, 타입) |
 | `read_file` | 파일 내용 읽기 (512KB 초과 시 자동 truncate) |
 | `grep` | 정규식 기반 파일/디렉토리 내 텍스트 검색 (context line 지원) |
 
-모든 도구는 Windows 경로(`C:\Users\...`)를 입력받아 WSL 경로(`/mnt/c/Users/...`)로 자동 변환합니다.
+모든 파일시스템 도구는 Windows 경로(`C:\Users\...`)를 입력받아 WSL 경로(`/mnt/c/Users/...`)로 자동 변환합니다.
+
+### 데이터베이스 (PostgreSQL)
+
+| 도구 | 설명 |
+|------|------|
+| `list_databases` | config.yaml에 등록된 데이터베이스 목록 조회 |
+| `describe_schema` | 테이블 이름, 컬럼 정보 (타입, nullable) 조회 |
+| `query_db` | SELECT 전용 읽기 쿼리 실행 |
+| `execute_db` | INSERT / UPDATE / DELETE 쿼리 실행 |
+
+`config.yaml`에 데이터베이스 연결 정보를 등록하면 사용할 수 있습니다. 자세한 설정은 [설정 가이드](docs/configure.md)를 참고하세요.
+
+### YAML 파일 수정
+
+| 도구 | 설명 |
+|------|------|
+| `edit_yaml` | config.yaml의 `editable_yaml`에 등록된 YAML 파일만 수정 가능 |
+
+`config.yaml`에 허용할 파일 경로를 미리 등록해두면, 해당 파일에 한해 dot notation으로 값을 변경할 수 있습니다. 등록되지 않은 파일은 수정할 수 없습니다.
 
 ## 기술 스택
 

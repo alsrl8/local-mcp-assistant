@@ -32,3 +32,13 @@ type DBSchemaOutput struct {
 type ListDBOutput struct {
 	Databases []string `json:"databases"`
 }
+
+type ExecuteDBInput struct {
+	Database string `json:"database" jsonschema:"database name from config"`
+	Query    string `json:"query" jsonschema:"SQL statement to execute (INSERT, UPDATE, DELETE)"`
+}
+
+type ExecuteDBOutput struct {
+	RowsAffected int64  `json:"rows_affected"`
+	Message      string `json:"message"`
+}

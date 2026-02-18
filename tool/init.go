@@ -42,4 +42,17 @@ func AddTools(server *mcp.Server) {
 		Description: "Execute a read-only SQL query (SELECT only) against a database. " +
 			"Use list_databases to find available databases and describe_schema to understand table structures first.",
 	}, QueryDB)
+
+	mcp.AddTool(server, &mcp.Tool{
+		Name: "execute_db",
+		Description: "Execute a write SQL statement (INSERT, UPDATE, DELETE) against a database. " +
+			"Returns the number of rows affected. " +
+			"Use list_databases to find available databases and describe_schema to understand table structures first.",
+	}, ExecuteDB)
+
+	mcp.AddTool(server, &mcp.Tool{
+		Name: "edit_yaml",
+		Description: "Edit a YAML file. Only files registered in editable_yaml of config.yaml can be modified. " +
+			"Use dot notation for nested keys (e.g. server.port, items.0.name).",
+	}, EditYaml)
 }
